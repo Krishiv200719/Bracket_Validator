@@ -1,0 +1,4 @@
+.build/
+.claude/
+.venv/
+__pycache__/

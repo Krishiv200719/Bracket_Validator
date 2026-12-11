@@ -1,0 +1,26 @@
+id,category,input,expected,expected_error,expected_position,stack_verdict,stack_error,stack_position,stack_message,replace_verdict,replace_passes,replace_residue,result
+T01,boundary,,balanced,OK,,balanced,OK,,balanced,balanced,1,,PASS
+T02,bracket-free,a + b * c,balanced,OK,,balanced,OK,,balanced,balanced,1,,PASS
+T03,simple,(),balanced,OK,,balanced,OK,,balanced,balanced,2,,PASS
+T04,multi-type,()[]{},balanced,OK,,balanced,OK,,balanced,balanced,2,,PASS
+T05,nested,{[()]},balanced,OK,,balanced,OK,,balanced,balanced,2,,PASS
+T06,nested,((((())))),balanced,OK,,balanced,OK,,balanced,balanced,6,,PASS
+T07,realistic,"if (a[i] > f(x)) { y = {k: [1, 2]}; }",balanced,OK,,balanced,OK,,balanced,balanced,3,,PASS
+T08,mismatched,([)],unbalanced,MISMATCH,2,unbalanced,MISMATCH,2,')' at index 2 does not match '[' opened at index 1,unbalanced,1,([)],PASS
+T09,mismatched,(],unbalanced,MISMATCH,1,unbalanced,MISMATCH,1,']' at index 1 does not match '(' opened at index 0,unbalanced,1,(],PASS
+T10,mismatched,{[(])},unbalanced,MISMATCH,3,unbalanced,MISMATCH,3,']' at index 3 does not match '(' opened at index 2,unbalanced,1,{[(])},PASS
+T11,early-closing,)(,unbalanced,UNEXPECTED_CLOSE,0,unbalanced,UNEXPECTED_CLOSE,0,unexpected ')' at index 0: nothing is open,unbalanced,1,)(,PASS
+T12,early-closing,())((),unbalanced,UNEXPECTED_CLOSE,2,unbalanced,UNEXPECTED_CLOSE,2,unexpected ')' at index 2: nothing is open,unbalanced,2,)(,PASS
+T13,early-closing,a),unbalanced,UNEXPECTED_CLOSE,1,unbalanced,UNEXPECTED_CLOSE,1,unexpected ')' at index 1: nothing is open,unbalanced,1,),PASS
+T14,leftover-open,((),unbalanced,UNCLOSED_OPEN,0,unbalanced,UNCLOSED_OPEN,0,'(' opened at index 0 is never closed (1 unclosed in total),unbalanced,2,(,PASS
+T15,leftover-open,{[,unbalanced,UNCLOSED_OPEN,0,unbalanced,UNCLOSED_OPEN,0,'{' opened at index 0 is never closed (2 unclosed in total),unbalanced,1,{[,PASS
+T16,leftover-open,()(,unbalanced,UNCLOSED_OPEN,2,unbalanced,UNCLOSED_OPEN,2,'(' opened at index 2 is never closed (1 unclosed in total),unbalanced,2,(,PASS
+T17,boundary,(,unbalanced,UNCLOSED_OPEN,0,unbalanced,UNCLOSED_OPEN,0,'(' opened at index 0 is never closed (1 unclosed in total),unbalanced,1,(,PASS
+T18,boundary,],unbalanced,UNEXPECTED_CLOSE,0,unbalanced,UNEXPECTED_CLOSE,0,unexpected ']' at index 0: nothing is open,unbalanced,1,],PASS
+T19,ignored-chars,<a>(b),balanced,OK,,balanced,OK,,balanced,balanced,2,,PASS
+T20,ignored-chars,"print(""("")",unbalanced,UNCLOSED_OPEN,5,unbalanced,UNCLOSED_OPEN,5,'(' opened at index 5 is never closed (1 unclosed in total),unbalanced,2,(,PASS
+T21,unicode,α(β[γ]{δ})ω,balanced,OK,,balanced,OK,,balanced,balanced,3,,PASS
+T22,trap: counts ok,[(]),unbalanced,MISMATCH,2,unbalanced,MISMATCH,2,']' at index 2 does not match '(' opened at index 1,unbalanced,1,[(]),PASS
+T23,trap: counts ok,}{,unbalanced,UNEXPECTED_CLOSE,0,unbalanced,UNEXPECTED_CLOSE,0,unexpected '}' at index 0: nothing is open,unbalanced,1,}{,PASS
+T24,long nested,((((((((((((... (10000 chars),balanced,OK,,balanced,OK,,balanced,balanced,5001,,PASS
+T25,"long, late error",((((((((((((... (10000 chars),unbalanced,MISMATCH,9999,unbalanced,MISMATCH,9999,']' at index 9999 does not match '(' opened at index 0,unbalanced,5000,(],PASS

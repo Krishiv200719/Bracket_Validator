@@ -1,0 +1,6 @@
+[1] Hand-checkable cases:  25/25 passed
+[2] Non-str inputs raise TypeError: 4/4
+[3] Exhaustive (all strings over ()[]{} of length 0-8): 2,015,539 strings, 1,291 balanced, 0 disagreements
+[4] Random differential (seed 2025): 20,000 strings, 0 disagreements
+
+ALL CHECKS PASSED
